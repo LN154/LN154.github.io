@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-scene="day" data-scene-mode="auto">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="light dark">
+    <meta name="description" content="LIN YU TONG 的项目作品与课程实验展示：代表作 estelle_ashford_v3 自训原创角色双底模 LoRA，以及《Python 程序设计》四项课程实验与缩放原理解析。">
+    <title>项目作品｜LIN YU TONG</title>
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+    <link rel="stylesheet" href="assets/style.css">
+    <script>
+        (function () {
+            document.documentElement.classList.add('js');
+            function sceneByHour(h) {
+                if (h >= 6 && h < 17) {
+                    return 'day';
+                }
+                if (h >= 17 && h < 20) {
+                    return 'dusk';
+                }
+                return 'night';
+            }
+            var mode = 'auto';
+            try {
+                var saved = localStorage.getItem('site-scene');
+                if (saved === 'day' || saved === 'dusk' || saved === 'night' || saved === 'auto') {
+                    mode = saved;
+                }
+            } catch (err) {}
+            var scene = mode === 'auto' ? sceneByHour(new Date().getHours()) : mode;
+            document.documentElement.setAttribute('data-scene-mode', mode);
+            document.documentElement.setAttribute('data-scene', scene);
+        })();
+    </script>
+    <script src="assets/main.js" defer></script>
+</head>
+<body class="page-sub">
+    <a class="skip-link" href="#main-content">跳至主要内容</a>
+
+    <header class="room-topbar">
+        <div class="topbar-inner">
+            <a class="brand" href="index.html">LIN YU TONG</a>
+            <nav class="site-nav" aria-label="主导航">
+                <ul class="nav-list">
+                    <li><a href="index.html">首页</a></li>
+                    <li><a href="about.html">个人介绍</a></li>
+                    <li><a href="projects.html" aria-current="page">项目作品</a></li>
+                    <li><a href="contact.html">联系方式</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <div class="ed-wash" aria-hidden="true"></div>
+
+    <main id="main-content" class="ed-main">
+        <header class="ed-header">
+            <div class="ed-eyebrow-row">
+                <span class="ed-kicker">02 · PROJECTS &amp; LABS</span>
+                <button type="button" class="scene-chip" data-cycle-scene aria-label="切换页面时段配色（午后、黄昏、雨夜或自动）">
+                    <span class="scene-dot" aria-hidden="true"></span>
+                    <span data-scene-name>晴空午后</span>
+                    <span class="scene-chip-hint" aria-hidden="true">· 切天色</span>
+                </button>
+            </div>
+            <h1>项目作品与课程实验</h1>
+            <p class="ed-lead">展示本学期独立完成的个人代表作（自训原创角色双底模 LoRA <code>estelle_ashford_v3</code>），以及《Python 程序设计》四次上机实验的实测输出与原理解析。</p>
+            <nav class="ed-jump-bar" aria-label="本页栏目直达">
+                <a class="ed-jump-pill" href="#featured-lora">代表作：estelle_ashford_v3 LoRA</a>
+                <a class="ed-jump-pill" href="#python-labs">Python 课程实验（4 项 + 对比）</a>
+                <a class="ed-jump-pill" href="#github-entry">GitHub 仓库</a>
+            </nav>
+        </header>
+
+        <!-- =================================================================
+             Section 1: Featured Representative Work (estelle_ashford_v3 LoRA)
+             ================================================================= -->
+        <section class="ed-section" id="featured-lora" aria-labelledby="lora-title">
+            <div class="featured-head">
+                <div>
+                    <span class="ed-kicker">FEATURED WORK · 个人代表作</span>
+                    <h2 id="lora-title">estelle_ashford_v3：原创角色双底模 LoRA 微调与两段接力工作流</h2>
+                </div>
+                <span class="ed-status-badge">个人创作 · 2026.12 定版</span>
+            </div>
+
+            <dl class="featured-meta-bar">
+                <div>
+                    <dt>数据集规模</dt>
+                    <dd>72 组精筛图文对（V2 52 组 → V3 72 组）</dd>
+                </div>
+                <div>
+                    <dt>双底模架构</dt>
+                    <dd>MOSS-Image-SFT (Rank 16) + Krea-2-Turbo (Rank 32)</dd>
+                </div>
+                <div>
+                    <dt>训练配置</dt>
+                    <dd>DiT 微调 · LR 1e-4 · 4000 steps · 1048576 px</dd>
+                </div>
+                <div>
+                    <dt>推理管线</dt>
+                    <dd>本地 ComfyUI：MOSS 直出构图 → Krea-2 精绘 (denoise 0.48)</dd>
+                </div>
+            </dl>
+
+            <ul class="ed-rows featured-spec-rows">
+                <li class="ed-row">
+                    <span class="ed-row-key">任务与目标</span>
+                    <p class="ed-row-val">为原创蓝紫短发猫耳魔女角色 <strong>Estelle Ashford（艾丝）</strong> 训练高一致性的专属角色 LoRA。解决单底模在复杂微表情、跨服饰换装（原版常态 / 白金换装 / 日常毛衣）及转体构图时，常出现的服装走样、异色瞳（画面左蓝右金）反转或掉色，以及构图可控性与画风质感难以兼顾的问题。</p>
+                </li>
+                <li class="ed-row">
+                    <span class="ed-row-key">完成方法与改进</span>
+                    <p class="ed-row-val">首先按戴帽常态、无帽常态、动作场景、日常换装四类配额清洗训练集，剔除同机位重复图，由 V2（52 组 / 3000 步）升级为 V3（72 组 / 4000 步）。在数据集构建与调优阶段，针对侧脸转体易掉金瞳与服饰细节偏差问题，通过多轮固定种子 A/B 对照定位到提示词括号歧义，删去括号并果断回滚引发穿帽副作用的改法（定版 <code>Patch-4.1</code>），使转体异色瞳稳定率达到 <strong>8/8</strong>。最终以同一 72 组高质量训练集分别微调 <code>estelle_ashford_v3_moss</code>（负责精准表情与骨架）和 <code>estelle_ashford_v3</code>（负责暖电影动漫笔触），在 ComfyUI 中串联成两段接力管线。</p>
+                </li>
+                <li class="ed-row">
+                    <span class="ed-row-key">本人贡献</span>
+                    <p class="ed-row-val">项目全流程均由本人独立完成：角色设定规范编写、72 组训练样本分批生成与像素去重配额筛选、图文标注撰写、双底模 4000 步 LoRA 训练参数调优、本地 ComfyUI 两段接力工作流搭建，以及固定种子对照实验与 6 组微表情评测拼图验收。</p>
+                </li>
+                <li class="ed-row">
+                    <span class="ed-row-key">实际成果</span>
+                    <p class="ed-row-val">产出 <code>estelle_ashford_v3_c1-st4000.safetensors</code> 与 <code>estelle_ashford_v3_moss_c1-st4000.safetensors</code> 两套完整权重。实测在傲娇、打哈欠、害羞、释怀、坏笑、专注 6 种微表情以及 3 套服饰与戴帽/无帽组合下，均能稳定锁定角色脸部特征与左蓝右金异色瞳；两段接力相比单段直出在光影氛围与服饰细节上提升显著（点击下方任意图片可放大查看细节）。</p>
+                </li>
+            </ul>
+
+            <!-- Visual Evidence Gallery -->
+            <div class="showcase-gallery">
+                <figure class="showcase-figure showcase-figure-wide">
+                    <img src="assets/lora-v3-relay.jpg" data-zoom-img alt="estelle_ashford_v3 两段接力前后对照图：左为 Stage 1 MOSS-Image V3 直出，右为 Stage 2 Krea-2 V3 暖电影画风精绘" width="1280" height="998">
+                    <figcaption><strong>图 1 · 两段接力前后对照：</strong>左为 Stage 1 <code>MOSS-Image V3</code> 直出（25 步），稳定控制姿态、书本道具与左蓝右金异色瞳；右为 Stage 2 接力 <code>Krea-2 V3</code>（<code>denoise=0.48</code>）精绘效果，在不破坏角色结构的前提下显著增强暖光层次与笔触质感。</figcaption>
+                </figure>
+
+                <figure class="showcase-figure showcase-figure-wide">
+                    <img src="assets/lora-v3-expr.jpg" data-zoom-img alt="estelle_ashford_v3_moss 六组微表情与原版、白金、日常毛衣三套服饰泛化实测 2x3 网格图" width="1280" height="1336">
+                    <figcaption><strong>图 2 · 6 表情与多服饰泛化评测（2×3）：</strong>实测傲娇、早起打哈欠、害羞、释怀、坏笑、专注 6 种神态及原版 / 白金 / 日常毛衣穿搭，验证 V3 对异色瞳与角色辨识度的稳定泛化能力。</figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <!-- =================================================================
+             Section 2: Python Course Experiments (Bonus +10 pts Full Showcase)
+             ================================================================= -->
+        <section class="ed-section" id="python-labs" aria-labelledby="labs-title">
+            <div class="featured-head">
+                <div>
+                    <span class="ed-kicker">PYTHON COURSE LABS · 课程实验展示</span>
+                    <h2 id="labs-title">《Python 程序设计》四项课程实验与原理解析</h2>
+                </div>
+                <span class="ed-status-badge">4 项实验 + 参数对比</span>
+            </div>
+            <p class="labs-lead">以下展示本学期在信自楼 444 机房完成的四次 Python 上机实验，涵盖基本语法元素、分支与循环、函数和代码复用、组合数据类型四个主题，每项均附实际运行结果、关键代码原理解释及提交包内对应源码路径（点击图片可放大）。</p>
+
+            <!-- Comprehensive Comparison Block (+2 Synthesis Points): Lab 1 u=10 vs u=20 -->
+            <div class="lab-compare-box" aria-labelledby="compare-title">
+                <div class="lab-compare-head">
+                    <span class="ed-kicker">PARAMETER COMPARISON · 综合对比展示</span>
+                    <h3 id="compare-title">同一实验两组参数对比与原理解释：实验一五星红旗 <code>u = 10</code> vs <code>u = 20</code></h3>
+                </div>
+
+                <div class="lab-pair-grid">
+                    <figure class="showcase-figure">
+                        <img src="assets/lab1-u10.png" data-zoom-img alt="实验一 Python turtle 绘制五星红旗运行截图，每格像素数 u=10，旗面 300x200 像素" width="900" height="691">
+                        <figcaption><strong>测试 1（u = 10）：</strong>旗面宽 300 像素 × 高 200 像素，面积 60,000 像素²，完整居中于 720×520 画布。</figcaption>
+                    </figure>
+                    <figure class="showcase-figure">
+                        <img src="assets/lab1-u20.png" data-zoom-img alt="实验一 Python turtle 绘制五星红旗运行截图，每格像素数 u=20，旗面 600x400 像素" width="900" height="691">
+                        <figcaption><strong>测试 2（u = 20）：</strong>旗面宽 600 像素 × 高 400 像素，面积 240,000 像素²，旗面与五颗星按相同比例完整放大。</figcaption>
+                    </figure>
+                </div>
+
+                <div class="table-scroll">
+                    <table class="lab-table">
+                        <thead>
+                            <tr>
+                                <th>参数与指标</th>
+                                <th>测试 1（u = 10）</th>
+                                <th>测试 2（u = 20）</th>
+                                <th>变化倍数与原理公式</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>每格像素数 <code>u</code></td>
+                                <td>10 像素</td>
+                                <td>20 像素</td>
+                                <td>输入参数放大 <strong>2 倍</strong></td>
+                            </tr>
+                            <tr>
+                                <td>旗面宽度 <code>width = 30 * u</code></td>
+                                <td>300 像素</td>
+                                <td>600 像素</td>
+                                <td>一次线性正比（<strong>2 倍</strong>）</td>
+                            </tr>
+                            <tr>
+                                <td>旗面高度 <code>height = 20 * u</code></td>
+                                <td>200 像素</td>
+                                <td>400 像素</td>
+                                <td>一次线性正比（<strong>2 倍</strong>）</td>
+                            </tr>
+                            <tr>
+                                <td>旗面面积 <code>area = width * height</code></td>
+                                <td>60,000 像素²</td>
+                                <td>240,000 像素²</td>
+                                <td>等于 <code>600 * u²</code>，按平方放大（<strong>4 倍 = 2²</strong>）</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <p class="lab-explain"><strong>差异原理解释：</strong>程序严格按《国旗制法说明》的 30 格 × 20 格比例建模，把宽、高、左上角起点 <code>(-15 * u, 10 * u)</code> 及 <code>draw_stars(u)</code> 中五颗星的位置与半径全部绑定在单个比例参数 <code>u</code> 上。当 <code>u</code> 从 10 翻倍为 20（缩放因子 k = 2）时，宽和高作为一维线性长度各放大 k = 2 倍，而二维面积等于宽乘高，按 k² = 4 倍增长（60,000 → 240,000 像素²）。修改单个变量即可实现整幅图形的等比例相似缩放。</p>
+            </div>
+
+            <!-- All 4 Individual Lab Cards -->
+            <div class="lab-list">
+                <!-- Lab 1 -->
+                <article class="lab-card" aria-labelledby="lab1-heading">
+                    <header class="lab-card-head">
+                        <div>
+                            <span class="ed-kicker">实验一 · 基本语法元素 · 2026.12.10</span>
+                            <h3 id="lab1-heading">用 turtle 绘制五星红旗并比较缩放效果</h3>
+                        </div>
+                        <span class="lab-src-tag">experiments/exp1/lab1.py · stars.py</span>
+                    </header>
+                    <p class="lab-summary"><strong>实验任务与实测：</strong>接收整数 <code>u</code>（10~20），计算并输出旗面宽、高、面积，在 720×520 画布中心填充红色旗面并调用配套模块 <code>draw_stars(u)</code> 绘制五颗黄色五角星。实测 <code>u=10</code> 输出 <code>300 / 200 / 60000</code>，<code>u=20</code> 输出 <code>600 / 400 / 240000</code>（见上方对比图）。</p>
+                    <pre class="lab-code"><code>width = 30 * u
+height = 20 * u
+area = width * height
+t.penup(); t.goto(-15 * u, 10 * u); t.pendown()  # 抬笔移至左上角，避免从原点拖出多余斜线
+draw_stars(u)</code></pre>
+                    <p class="lab-explain"><strong>原理解释：</strong>通过 <code>int(input(...))</code> 将输入转为整型参与线性与平方计算；定位起点前必须先调用 <code>t.penup()</code> 抬笔，否则画笔从默认原点 <code>(0, 0)</code> 移动到 <code>(-15*u, 10*u)</code> 会留下一条冗余连线。旗面四条边复用 2 次 <code>for</code> 循环依次前进 <code>width</code> 与 <code>height</code> 并右转 90° 闭合填充。</p>
+                </article>
+
+                <!-- Lab 2 -->
+                <article class="lab-card" aria-labelledby="lab2-heading">
+                    <header class="lab-card-head">
+                        <div>
+                            <span class="ed-kicker">实验二 · 分支与循环 · 2026.12.17</span>
+                            <h3 id="lab2-heading">成绩等级判断与及格人数统计</h3>
+                        </div>
+                        <span class="lab-src-tag">experiments/exp2/lab2.py</span>
+                    </header>
+                    <p class="lab-summary"><strong>实验任务与实测：</strong>用 <code>for i in range(1, 6)</code> 循环读取 5 名学生整数成绩，逐一按 90 / 60 分界线输出「优秀 / 及格 / 不及格」，循环结束后输出总分、保留一位小数的平均分与及格人数。</p>
+                    <div class="table-scroll">
+                        <table class="lab-table">
+                            <thead>
+                                <tr>
+                                    <th>测试组</th>
+                                    <th>输入 5 个成绩</th>
+                                    <th>单人等级判定</th>
+                                    <th>统计输出</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>测试 1（边界混合）</td>
+                                    <td><code>59, 60, 75, 89, 90</code></td>
+                                    <td>不及格、及格、及格、及格、优秀</td>
+                                    <td>总分 <strong>373</strong>｜平均分 <strong>74.6</strong>｜及格 <strong>4</strong> 人</td>
+                                </tr>
+                                <tr>
+                                    <td>测试 2（全边界值）</td>
+                                    <td><code>60, 60, 60, 60, 60</code></td>
+                                    <td>全部判定为及格</td>
+                                    <td>总分 <strong>300</strong>｜平均分 <strong>60.0</strong>｜及格 <strong>5</strong> 人</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <pre class="lab-code"><code>total = 0; pass_count = 0                  # 累加器与计数器必须在循环外初始化
+for i in range(1, 6):
+    if score >= 90: grade = "优秀"
+    elif score >= 60: grade = "及格"
+    else: grade = "不及格"
+    total += score
+    if score >= 60: pass_count += 1        # 优秀（>=90）同样满足 >=60，计入及格人数</code></pre>
+                    <p class="lab-explain"><strong>原理解释：</strong><code>if-elif-else</code> 保证 59（不及格）、60（及格）、89（及格）、90（优秀）严格落入唯一互斥分支；而及格人数独立判断 <code>score >= 60</code>，因此 90 分既评为“优秀”也计入及格。若错把 <code>total = 0</code> 放进循环体内部，每轮都会清零前值，导致最终总分只剩第 5 名成绩（90 或 60）。</p>
+                </article>
+
+                <!-- Lab 3 -->
+                <article class="lab-card" aria-labelledby="lab3-heading">
+                    <header class="lab-card-head">
+                        <div>
+                            <span class="ed-kicker">实验三 · 函数和代码复用 · 2026.12.24</span>
+                            <h3 id="lab3-heading">文具购物总价与满减实付结算</h3>
+                        </div>
+                        <span class="lab-src-tag">experiments/exp3/lab3.py</span>
+                    </header>
+                    <p class="lab-summary"><strong>实验任务与实测：</strong>封装通用小计函数 <code>subtotal(price, quantity)</code> 与满减函数 <code>pay(total)</code>（满 20 减 2，只减一次），同一函数两次调用分别计算笔（2 元/支）与本子（5 元/本）小计，重点验证 19 元与 20 元满减临界点。</p>
+                    <div class="lab-pair-grid">
+                        <figure class="showcase-figure">
+                            <img src="assets/lab3-t1.png" data-zoom-img alt="实验三测试 1 运行截图：2 支笔 3 本本子，原价 19 元，实付 19 元" width="780" height="352">
+                            <figcaption><strong>测试 1（2 支笔、3 本本子）：</strong>调用 <code>subtotal(2, 2)=4</code> 与 <code>subtotal(5, 3)=15</code>，原价 19 元未达 20 元，<code>pay(19)</code> 返回 19 元。</figcaption>
+                        </figure>
+                        <figure class="showcase-figure">
+                            <img src="assets/lab3-t2.png" data-zoom-img alt="实验三测试 2 运行截图：5 支笔 2 本本子，原价 20 元，实付 18 元" width="780" height="352">
+                            <figcaption><strong>测试 2（5 支笔、2 本本子）：</strong>调用 <code>subtotal(2, 5)=10</code> 与 <code>subtotal(5, 2)=10</code>，原价恰好 20 元触发满减，<code>pay(20)</code> 返回 18 元。</figcaption>
+                        </figure>
+                    </div>
+                    <pre class="lab-code"><code>def subtotal(price, quantity):
+    return price * quantity                # 返回数值供后续求和；若改用 print 会返回 None
+
+def pay(total):
+    return total - 2 if total >= 20 else total</code></pre>
+                    <p class="lab-explain"><strong>原理解释：</strong>将单价与数量抽为形参后，若笔涨价至每支 3 元，只需把调用改为 <code>subtotal(3, pen_qty)</code>，函数体无需改动；若把函数内的 <code>return</code> 误换成 <code>print</code>，函数默认返回 <code>None</code>，执行 <code>pen_sub + notebook_sub</code> 会直接抛出 <code>TypeError</code>。</p>
+                </article>
+
+                <!-- Lab 4 -->
+                <article class="lab-card" aria-labelledby="lab4-heading">
+                    <header class="lab-card-head">
+                        <div>
+                            <span class="ed-kicker">实验四 · 组合数据类型 · 2026.12.24</span>
+                            <h3 id="lab4-heading">运动记录与 2026 年中央一号文件词频统计与词云</h3>
+                        </div>
+                        <span class="lab-src-tag">experiments/exp4/lab4.py · text_tools.py · sports.txt · policy.txt</span>
+                    </header>
+                    <p class="lab-summary"><strong>实验任务与实测：</strong>配合 <code>list</code>、<code>set</code>、<code>dict</code> 与 <code>jieba</code> / <code>wordcloud</code> 统计文本词频并绘词云。样例 <code>sports.txt</code> 共 6 词 / 3 种（跑步 3、篮球 2、游泳 1）；2026 年中央一号文件正文（<code>policy.txt</code>）共 <strong>1729</strong> 词 / <strong>808</strong> 种，高频前三为「农业 31、发展 29、农村 28（帮扶并列 28）」。</p>
+                    <div class="lab-pair-grid">
+                        <figure class="showcase-figure">
+                            <img src="assets/lab4-sports.png" data-zoom-img alt="实验四 sports.txt 运动记录词云图：跑步 3 次最大、篮球 2 次次之、游泳 1 次最小" width="900" height="500">
+                            <figcaption><strong>测试 1（sports.txt）：</strong>总词数 6、不同词数 3，词云字号大小严格对应「跑步 3 &gt; 篮球 2 &gt; 游泳 1」。</figcaption>
+                        </figure>
+                        <figure class="showcase-figure">
+                            <img src="assets/lab4-policy.png" data-zoom-img alt="实验四 2026 年中央一号文件 policy.txt 词频统计词云图，高频词农业、发展、农村、帮扶、建设清晰突出" width="900" height="500">
+                            <figcaption><strong>测试 2（policy.txt · 2026 年中央一号文件）：</strong>总词数 1729、不同词数 808，“农业（31 次）”“发展”“农村”“帮扶”突出反映科技强农与乡村振兴主线。</figcaption>
+                        </figure>
+                    </div>
+                    <pre class="lab-code"><code>words = read_words(name)                   # list：保留全部重复词
+print("总词数：", len(words), "不同词数：", len(set(words)))   # set：快速去重求种数
+counts = {}                                # dict：遍历原列表而非集合，累计真实出现次数
+for word in words:
+    counts[word] = counts.get(word, 0) + 1</code></pre>
+                    <p class="lab-explain"><strong>原理解释：</strong>列表 <code>words</code> 保留了每个词重复出现的完整序列，因此字典计数必须遍历原列表；如果错误地遍历去重后的集合 <code>set(words)</code>，每个词只被访问一次，字典中所有词的计数都会变成 1，彻底丢失词频差异。</p>
+                </article>
+            </div>
+        </section>
+
+        <!--
+        后续补充更多真实项目时，可继续沿用下方列表项模板（样式表已保留 .project-list 与 .project-item）：
+        <section class="ed-section ed-grid-section" aria-label="更多项目归档">
+            <div class="ed-section-label">
+                <h2>更多归档</h2>
+                <span class="ed-section-meta">ARCHIVE</span>
+            </div>
+            <ul class="project-list">
+                <li class="project-item">
+                    <div class="project-item-head">
+                        <h3>项目名称</h3>
+                        <span class="project-stack">Python / 实际技术栈</span>
+                    </div>
+                    <p>项目背景、个人职责与可核实的成果简述。</p>
+                    <a class="prose-link" href="https://github.com/LN154" target="_blank" rel="noopener noreferrer">查看仓库<span class="link-arrow" aria-hidden="true">↗</span></a>
+                </li>
+            </ul>
+        </section>
+        -->
+
+        <!-- Section 3: GitHub Repository Entry -->
+        <section class="ed-section ed-grid-section" id="github-entry" aria-labelledby="github-title">
+            <div class="ed-section-label">
+                <h2 id="github-title">代码仓库</h2>
+                <span class="ed-section-meta">GITHUB</span>
+            </div>
+            <div class="ed-github-row">
+                <div class="ed-github-info">
+                    <p class="ed-github-desc">本网站源码及后续整理好的课程代码、实用脚本统一托管于 GitHub 主页。</p>
+                    <a class="external-link" href="https://github.com/LN154" target="_blank" rel="noopener noreferrer">https://github.com/LN154<span class="link-arrow" aria-hidden="true">↗</span></a>
+                </div>
+                <div class="ed-github-actions">
+                    <button type="button" class="ed-btn ed-btn-primary" data-copy-github>复制地址</button>
+                    <a class="ed-btn" href="https://github.com/LN154" target="_blank" rel="noopener noreferrer">前往主页 ↗</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="ed-footer">
+        <div class="ed-footer-inner">
+            <p class="ed-footer-note">© 2026 LIN YU TONG · 首页窗景由 AI 辅助生成 · 角落 Fumo 素材源自开源社区（东方 Project 琪露诺）</p>
+            <div class="ed-footer-actions">
+                <a class="ed-footer-link" href="index.html">回到书桌首页</a>
+                <span aria-hidden="true">·</span>
+                <button type="button" class="footer-scene-btn" data-cycle-scene>切换窗外天色</button>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

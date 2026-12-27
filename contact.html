@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-scene="day" data-scene-mode="auto">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="light dark">
+    <meta name="description" content="LIN YU TONG 的公开联系方式（邮箱与 GitHub 主页）以及隐私保护与素材来源说明。">
+    <title>联系方式｜LIN YU TONG</title>
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+    <link rel="stylesheet" href="assets/style.css">
+    <script>
+        (function () {
+            document.documentElement.classList.add('js');
+            function sceneByHour(h) {
+                if (h >= 6 && h < 17) {
+                    return 'day';
+                }
+                if (h >= 17 && h < 20) {
+                    return 'dusk';
+                }
+                return 'night';
+            }
+            var mode = 'auto';
+            try {
+                var saved = localStorage.getItem('site-scene');
+                if (saved === 'day' || saved === 'dusk' || saved === 'night' || saved === 'auto') {
+                    mode = saved;
+                }
+            } catch (err) {}
+            var scene = mode === 'auto' ? sceneByHour(new Date().getHours()) : mode;
+            document.documentElement.setAttribute('data-scene-mode', mode);
+            document.documentElement.setAttribute('data-scene', scene);
+        })();
+    </script>
+    <script src="assets/main.js" defer></script>
+</head>
+<body class="page-sub">
+    <a class="skip-link" href="#main-content">跳至主要内容</a>
+
+    <header class="room-topbar">
+        <div class="topbar-inner">
+            <a class="brand" href="index.html">LIN YU TONG</a>
+            <nav class="site-nav" aria-label="主导航">
+                <ul class="nav-list">
+                    <li><a href="index.html">首页</a></li>
+                    <li><a href="about.html">个人介绍</a></li>
+                    <li><a href="projects.html">项目作品</a></li>
+                    <li><a href="contact.html" aria-current="page">联系方式</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <div class="ed-wash" aria-hidden="true"></div>
+
+    <main id="main-content" class="ed-main">
+        <header class="ed-header">
+            <div class="ed-eyebrow-row">
+                <span class="ed-kicker">03 · CONTACT</span>
+                <button type="button" class="scene-chip" data-cycle-scene aria-label="切换页面时段配色（午后、黄昏、雨夜或自动）">
+                    <span class="scene-dot" aria-hidden="true"></span>
+                    <span data-scene-name>晴空午后</span>
+                    <span class="scene-chip-hint" aria-hidden="true">· 切天色</span>
+                </button>
+            </div>
+            <h1>联系方式</h1>
+            <p class="ed-lead">欢迎围绕 Python / C 编程学习、通信工程课程或本地 AI 图像工作流交流，可通过下方的公开邮箱或 GitHub 联系我。</p>
+        </header>
+
+        <!-- Section 1: Public Contact Channels (Email mailto + GitHub) -->
+        <section class="ed-section ed-grid-section" aria-labelledby="channels-title">
+            <div class="ed-section-label">
+                <h2 id="channels-title">公开渠道</h2>
+                <span class="ed-section-meta">CHANNELS</span>
+            </div>
+            <dl class="kv-list ed-kv-list">
+                <div class="kv-row">
+                    <dt>称呼</dt>
+                    <dd>LIN YU TONG</dd>
+                </div>
+                <div class="kv-row">
+                    <dt>学校与专业</dt>
+                    <dd>昆明理工大学 · 通信工程专业本科生</dd>
+                </div>
+                <div class="kv-row">
+                    <dt>公开邮箱</dt>
+                    <dd class="kv-inline-action">
+                        <a class="external-link" href="mailto:848991973@qq.com">848991973@qq.com<span class="link-arrow" aria-hidden="true">↗</span></a>
+                        <button type="button" class="inline-copy-btn" data-copy-text="848991973@qq.com" data-copy-label="公开邮箱">复制邮箱</button>
+                    </dd>
+                </div>
+                <div class="kv-row">
+                    <dt>GitHub</dt>
+                    <dd class="kv-inline-action">
+                        <a class="external-link" href="https://github.com/LN154" target="_blank" rel="noopener noreferrer">https://github.com/LN154<span class="link-arrow" aria-hidden="true">↗</span></a>
+                        <button type="button" class="inline-copy-btn" data-copy-github>复制地址</button>
+                    </dd>
+                </div>
+            </dl>
+        </section>
+
+        <!-- Section 2: Privacy Handling & Asset Source Attribution -->
+        <section class="ed-section ed-grid-section" aria-labelledby="privacy-title">
+            <div class="ed-section-label">
+                <h2 id="privacy-title">隐私与素材说明</h2>
+                <span class="ed-section-meta">ATTRIBUTION</span>
+            </div>
+            <ul class="ed-rows">
+                <li class="ed-row">
+                    <span class="ed-row-key">隐私边界</span>
+                    <p class="ed-row-val">本站仅展示本人主动公开的学习信息、专用联系邮箱（<code>848991973@qq.com</code>）与 GitHub 主页；不公开身份证号、学号、手机号、家庭住址等敏感信息，站内不含任何账号密钥或本机绝对路径。</p>
+                </li>
+                <li class="ed-row">
+                    <span class="ed-row-key">个人头像</span>
+                    <p class="ed-row-val">页面中使用的个人头像为本人照片，已清除 EXIF 拍摄定位信息并裁剪保存至本地（<code>assets/avatar.jpg</code>）。</p>
+                </li>
+                <li class="ed-row">
+                    <span class="ed-row-key">代表作与实验图</span>
+                    <p class="ed-row-val">项目页中的角色对照图与 6 表情评测图均由本人使用自训模型（<code>estelle_ashford_v3</code>）与本地 ComfyUI 工作流生成；Python 实验截图与词云图为本人在四次课程实验中实测运行产出（政策文本源自 2026 年中央一号文件公开正文）。</p>
+                </li>
+                <li class="ed-row">
+                    <span class="ed-row-key">水彩窗景与小宠</span>
+                    <p class="ed-row-val">首页午后 / 黄昏 / 雨夜三时段水彩书桌插画由 AI 辅助生成并保存至本地，零外链依赖；角落可拖动像素琪露诺 Fumo 素材源自 GitHub 开源社区（东方 Project 琪露诺），仅作非商业学习展示使用。</p>
+                </li>
+            </ul>
+        </section>
+    </main>
+
+    <footer class="ed-footer">
+        <div class="ed-footer-inner">
+            <p class="ed-footer-note">© 2026 LIN YU TONG · 首页窗景由 AI 辅助生成 · 角落 Fumo 素材源自开源社区（东方 Project 琪露诺）</p>
+            <div class="ed-footer-actions">
+                <a class="ed-footer-link" href="index.html">回到书桌首页</a>
+                <span aria-hidden="true">·</span>
+                <button type="button" class="footer-scene-btn" data-cycle-scene>切换窗外天色</button>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

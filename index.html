@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-scene="day" data-scene-mode="auto">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="light dark">
+    <meta name="description" content="LIN YU TONG 的窗边个人小站：昆明理工大学通信工程专业本科生，展示自训角色 LoRA（estelle_ashford_v3）代表作与《Python 程序设计》课程实验实践。">
+    <title>首页｜LIN YU TONG</title>
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+    <link rel="stylesheet" href="assets/style.css">
+    <script>
+        (function () {
+            document.documentElement.classList.add('js');
+            function sceneByHour(h) {
+                if (h >= 6 && h < 17) {
+                    return 'day';
+                }
+                if (h >= 17 && h < 20) {
+                    return 'dusk';
+                }
+                return 'night';
+            }
+            var mode = 'auto';
+            try {
+                var saved = localStorage.getItem('site-scene');
+                if (saved === 'day' || saved === 'dusk' || saved === 'night' || saved === 'auto') {
+                    mode = saved;
+                }
+            } catch (err) {}
+            var scene = mode === 'auto' ? sceneByHour(new Date().getHours()) : mode;
+            document.documentElement.setAttribute('data-scene-mode', mode);
+            document.documentElement.setAttribute('data-scene', scene);
+        })();
+    </script>
+    <script src="assets/main.js" defer></script>
+</head>
+<body class="page-room page-home">
+    <a class="skip-link" href="#scene-hero">跳至主要内容</a>
+
+    <header class="room-topbar">
+        <div class="topbar-inner">
+            <a class="brand" href="index.html">LIN YU TONG</a>
+            <nav class="site-nav" aria-label="主导航">
+                <ul class="nav-list">
+                    <li><a href="index.html" aria-current="page">首页</a></li>
+                    <li><a href="about.html">个人介绍</a></li>
+                    <li><a href="projects.html">项目作品</a></li>
+                    <li><a href="contact.html">联系方式</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="room-viewport" id="scene-hero" aria-labelledby="home-title">
+        <!-- Full-Bleed Pulled-Back 2.5D Watercolor Study Room (1376x768 Coordinate Space) -->
+        <div class="scene-stage" id="scene-stage">
+            <div class="scene-canvas-box" id="scene-canvas-box">
+                <div class="scene-backdrop" aria-hidden="true">
+                    <div class="scene-layer scene-layer-day"></div>
+                    <div class="scene-layer scene-layer-dusk"></div>
+                    <div class="scene-layer scene-layer-night"></div>
+                </div>
+
+                <!-- Warm Radial Lamp Glow Cone -->
+                <div class="lamp-glow" id="lamp-glow" aria-hidden="true"></div>
+
+                <!-- Subtle Rising Steam over Ceramic Mug -->
+                <div class="mug-steam" id="mug-steam" aria-hidden="true">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+
+                <!-- Pure Diegetic Desk & Window Hotspots (In-Room Cards & Ambient Toys) -->
+                <div class="scene-hotspots" aria-label="窗边书桌互动区">
+                    <button type="button" class="scene-hotspot hotspot-curtain" data-desk-action="curtain" aria-label="左侧窗帘：开关窗景动态粒子">
+                        <span class="hotspot-tag">窗帘 · <em data-tag-state="ambient">粒子开</em></span>
+                    </button>
+
+                    <button type="button" class="scene-hotspot hotspot-crystal" data-desk-action="crystal" aria-label="窗台冰晶：单击召唤或隐藏琪露诺，双击归位并旋转">
+                        <span class="crystal-glint" aria-hidden="true"></span>
+                        <span class="hotspot-tag">窗台冰晶 · <em data-tag-state="pet">收起琪露诺</em></span>
+                    </button>
+
+                    <button type="button" class="scene-hotspot hotspot-succulent" data-desk-action="succulent" aria-label="窗台多肉盆栽：点一点小彩蛋">
+                        <span class="hotspot-tag">窗台多肉</span>
+                    </button>
+
+                    <button type="button" class="scene-hotspot hotspot-notebook" data-desk-action="notebook" aria-label="桌上手账本：翻开关于我、学习经历与房间日志卡片">
+                        <span class="hotspot-tag">手账本 · <em>关于我</em></span>
+                    </button>
+
+                    <button type="button" class="scene-hotspot hotspot-laptop" data-desk-action="laptop" aria-label="笔记本电脑：打开自训 LoRA 代表作与 Python 实验卡片">
+                        <span class="hotspot-tag">电脑 · <em>代表作</em></span>
+                    </button>
+
+                    <button type="button" class="scene-hotspot hotspot-mug" data-desk-action="mug" aria-label="热茶杯：来杯热茶小彩蛋">
+                        <span class="hotspot-tag">热茶杯</span>
+                    </button>
+
+                    <button type="button" class="scene-hotspot hotspot-headphones" data-desk-action="headphones" aria-label="头戴耳机：展开邮箱与 GitHub 联系方式卡片">
+                        <span class="hotspot-tag">耳机 · <em>找到我</em></span>
+                    </button>
+
+                    <button type="button" class="scene-hotspot hotspot-lamp" data-desk-action="lamp" aria-label="木头台灯：切换窗外天色（午后、黄昏、雨夜或自动）">
+                        <span class="hotspot-tag">台灯 · <em data-tag-state="scene">切天色</em></span>
+                    </button>
+                </div>
+
+                <!-- Localized Easter-Egg Bubble for Mug & Succulent -->
+                <div class="desk-bubble" id="desk-bubble" role="status" aria-live="polite"></div>
+            </div>
+
+            <div class="scene-veil" aria-hidden="true"></div>
+            <div class="hero-ripple-layer" aria-hidden="true"></div>
+        </div>
+
+        <!-- Left-Wall Quiet Personal Greeting -->
+        <div class="hero-inner">
+            <div class="hero-card">
+                <p class="hero-clock">
+                    <span class="scene-dot" aria-hidden="true"></span>
+                    <span id="live-greeting">窗边小坐</span>
+                    <span class="clock-sep" aria-hidden="true">·</span>
+                    <time id="live-clock">--:--</time>
+                    <span class="clock-sep" aria-hidden="true">·</span>
+                    <span id="scene-label">晴空午后</span>
+                </p>
+
+                <button type="button" class="hero-identity-btn" data-open-overlay="notebook" aria-label="翻开桌上手账本，查看个人介绍">
+                    <span class="avatar-circle">
+                        <img class="avatar" src="assets/avatar.jpg" alt="LIN YU TONG 的本人照片头像" width="64" height="64">
+                    </span>
+                    <span class="hero-title-group">
+                        <h1 id="home-title">窗边的小书桌</h1>
+                        <span class="hero-sub">昆明理工大学 · 通信工程</span>
+                    </span>
+                </button>
+
+                <p class="hero-tagline">你好，我是 LIN YU TONG。主修通信工程，在学 Python、C 语言与人工智能通识，平时爱在本地折腾 AI 图像工作流与模型微调。</p>
+                <a class="hero-work-link" href="projects.html">代表作：estelle_ashford_v3 LoRA 与实验<span class="link-arrow" aria-hidden="true">→</span></a>
+                <p class="hero-hint">点桌上的手账、电脑、耳机或台灯，直接在房间里翻看</p>
+            </div>
+        </div>
+
+        <!-- Optional Bottom Object Index Bar (Hidden by default on desktop; toggled via quiet colophon link) -->
+        <nav class="room-index-bar" id="room-index-bar" aria-label="书桌物件快捷索引" hidden>
+            <button type="button" class="room-index-item" data-index-target="notebook">
+                <span class="index-name">手账本</span>
+                <span class="index-sub">介绍</span>
+            </button>
+            <span class="index-sep" aria-hidden="true">·</span>
+            <button type="button" class="room-index-item" data-index-target="laptop">
+                <span class="index-name">电脑</span>
+                <span class="index-sub">作品</span>
+            </button>
+            <span class="index-sep" aria-hidden="true">·</span>
+            <button type="button" class="room-index-item" data-index-target="headphones">
+                <span class="index-name">耳机</span>
+                <span class="index-sub">联系</span>
+            </button>
+            <span class="index-sep" aria-hidden="true">·</span>
+            <button type="button" class="room-index-item" data-index-target="lamp">
+                <span class="index-name">台灯</span>
+                <span class="index-sub" data-index-state="scene">天色</span>
+            </button>
+            <span class="index-sep" aria-hidden="true">·</span>
+            <button type="button" class="room-index-item" data-index-target="curtain">
+                <span class="index-name">窗帘</span>
+                <span class="index-sub" data-index-state="ambient">粒子</span>
+            </button>
+            <span class="index-sep" aria-hidden="true">·</span>
+            <button type="button" class="room-index-item" data-index-target="crystal">
+                <span class="index-name">冰晶</span>
+                <span class="index-sub">琪露诺</span>
+            </button>
+        </nav>
+
+        <!-- Quiet Bottom-Left Attribution Colophon & Optional Index Toggle -->
+        <footer class="room-colophon">
+            <span class="colophon-top">
+                <span>© 2026 LIN YU TONG</span>
+                <span class="colophon-dot" aria-hidden="true">·</span>
+                <button type="button" class="colophon-index-btn" id="index-bar-toggle" aria-expanded="false" aria-controls="room-index-bar">物件索引</button>
+            </span>
+            <span>窗景由 AI 辅助生成 · 角落 Fumo 素材源自开源社区（东方 Project 琪露诺）</span>
+        </footer>
+    </main>
+
+    <!-- =====================================================================
+         Tactile In-Room Object Cards ("一物一质感", Mounted at body root)
+         ===================================================================== -->
+    <div class="room-modal-backdrop" id="room-modal-backdrop" hidden>
+        <!-- 1. Watercolor Paper Desk Notebook (About / Now / Room Log) -->
+        <article class="room-sheet sheet-notebook" id="modal-notebook" role="dialog" aria-modal="true" aria-labelledby="notebook-heading" hidden>
+            <div class="notebook-spine" aria-hidden="true"></div>
+            <div class="notebook-body">
+                <header class="notebook-head">
+                    <div class="notebook-heading-wrap">
+                        <span class="sheet-kicker">DESK NOTEBOOK</span>
+                        <h2 id="notebook-heading">桌上手账本</h2>
+                    </div>
+                    <button type="button" class="sheet-close" data-close-overlay aria-label="合上手账本">×</button>
+                </header>
+
+                <div class="notebook-tabs" role="tablist" aria-label="手账本页签">
+                    <button type="button" class="notebook-tab is-active" role="tab" id="tab-btn-about" aria-selected="true" aria-controls="tab-panel-about" data-notebook-tab="about">关于我</button>
+                    <button type="button" class="notebook-tab" role="tab" id="tab-btn-now" aria-selected="false" aria-controls="tab-panel-now" data-notebook-tab="now">经历与计划</button>
+                    <button type="button" class="notebook-tab" role="tab" id="tab-btn-log" aria-selected="false" aria-controls="tab-panel-log" data-notebook-tab="log">房间日志</button>
+                </div>
+
+                <div class="notebook-pages">
+                    <!-- Page 1: About Me -->
+                    <section class="notebook-panel" id="tab-panel-about" role="tabpanel" aria-labelledby="tab-btn-about">
+                        <div class="sheet-identity">
+                            <div class="avatar-circle avatar-circle-md">
+                                <img class="avatar" src="assets/avatar.jpg" alt="LIN YU TONG 的本人照片头像" width="60" height="60">
+                            </div>
+                            <div class="sheet-identity-text">
+                                <h3>LIN YU TONG</h3>
+                                <p>昆明理工大学 · 通信工程专业本科生</p>
+                            </div>
+                        </div>
+
+                        <div class="prose">
+                            <p>你好，欢迎来到我的窗边小站。我是 <strong>LIN YU TONG</strong>，目前在昆明理工大学通信工程专业读本科。大一上学期一边打牢 Python、C 语言和人工智能通识基础，一边利用课余时间折腾本地 ComfyUI 与角色 LoRA 模型微调。</p>
+                            <p>比起停留在概念上，我更喜欢用具体的小实验和对照测试去定位问题——无论是写代码核对边界条件，还是用固定种子排查模型生图偏差，都能在动手排错里收获实打实的成长。</p>
+                        </div>
+
+                        <dl class="kv-list sheet-kv">
+                            <div class="kv-row">
+                                <dt>称呼</dt>
+                                <dd>LIN YU TONG</dd>
+                            </div>
+                            <div class="kv-row">
+                                <dt>学校与专业</dt>
+                                <dd>昆明理工大学 · 通信工程专业本科生</dd>
+                            </div>
+                            <div class="kv-row">
+                                <dt>在学课程</dt>
+                                <dd>Python 程序设计、C 语言、人工智能通识</dd>
+                            </div>
+                            <div class="kv-row">
+                                <dt>日常实践</dt>
+                                <dd>本地 ComfyUI 工作流与自训角色 LoRA</dd>
+                            </div>
+                        </dl>
+
+                        <p class="sheet-foot-hint">
+                            点桌上的 <button type="button" class="inline-jump-link" data-open-overlay="laptop">笔记本电脑</button> 可速览自训 LoRA 代表作，点 <button type="button" class="inline-jump-link" data-open-overlay="headphones">头戴耳机</button> 可找我联系，或打开 <a class="prose-link" href="about.html">个人介绍完整页<span class="link-arrow" aria-hidden="true">→</span></a>。
+                        </p>
+                    </section>
+
+                    <!-- Page 2: Experiences & Plan -->
+                    <section class="notebook-panel" id="tab-panel-now" role="tabpanel" aria-labelledby="tab-btn-now" hidden>
+                        <div class="panel-meta-head">
+                            <h3>学习阶段与下一步计划</h3>
+                            <span class="block-meta">2026.09 – 2026.12</span>
+                        </div>
+                        <ul class="now-list">
+                            <li class="now-item">
+                                <span class="now-label">2026.09–10</span>
+                                <span class="now-desc">初入通信工程，接触电控/视觉入门与 Raptor 流程图、C 语言练习，养成先理清分支边界再写代码的习惯。</span>
+                            </li>
+                            <li class="now-item">
+                                <span class="now-label">2026.11–12</span>
+                                <span class="now-desc">自训原创角色 LoRA（estelle_ashford_v3），完成 72 组精筛数据集、双底模 4000 步微调与两段接力对照排错。</span>
+                            </li>
+                            <li class="now-item">
+                                <span class="now-label">2026.12</span>
+                                <span class="now-desc">完成《Python 程序设计》四次上机实验（turtle 缩放、成绩统计、函数满减、词频词云）与四页个人网站。</span>
+                            </li>
+                            <li class="now-item">
+                                <span class="now-label">下阶段计划</span>
+                                <span class="now-desc">深化 Python 数据处理与 C/C++ 模块化编程，结合 STM32 单片机基础推进通信专业实践并持续归档到 GitHub。</span>
+                            </li>
+                        </ul>
+
+                        <div class="panel-sub-block">
+                            <h4>当前关注方向</h4>
+                            <ul class="topic-list" aria-label="正在学习与实践的方向">
+                                <li>Python</li>
+                                <li>C 语言</li>
+                                <li>人工智能通识</li>
+                                <li>角色 LoRA 微调</li>
+                            </ul>
+                        </div>
+                    </section>
+
+                    <!-- Page 3: Room Log -->
+                    <section class="notebook-panel" id="tab-panel-log" role="tabpanel" aria-labelledby="tab-btn-log" hidden>
+                        <div class="panel-meta-head">
+                            <h3>房间变化 · LOG</h3>
+                            <span class="block-meta">小记</span>
+                        </div>
+                        <ol class="log-list">
+                            <li class="log-item">
+                                <span class="log-date">2026.12</span>
+                                <span class="log-text">补齐自训角色 LoRA（estelle_ashford_v3）前后对照代表作、4 项 Python 课程实验原理展示与公开邮箱入口。</span>
+                            </li>
+                            <li class="log-item">
+                                <span class="log-date">2026.12</span>
+                                <span class="log-text">首页保留房间内书桌拟物卡片互动，顶栏通往三张开放式水彩纸面独立导航页。</span>
+                            </li>
+                            <li class="log-item">
+                                <span class="log-date">2026.12</span>
+                                <span class="log-text">重绘拉远视角全屏午后 / 黄昏 / 雨夜三时段水彩书房，实现按本地时间自动切换天色与时段粒子。</span>
+                            </li>
+                            <li class="log-item">
+                                <span class="log-date">2026.12</span>
+                                <span class="log-text">在角落养进 11 帧本地像素琪露诺 Fumo，坚持零外部框架依赖、本地离线双击即开。</span>
+                            </li>
+                        </ol>
+                    </section>
+                </div>
+            </div>
+        </article>
+
+        <!-- 2. Translucent Minimalist Laptop Window (Featured LoRA Work + Labs Entry) -->
+        <article class="room-sheet sheet-laptop" id="modal-laptop" role="dialog" aria-modal="true" aria-labelledby="laptop-heading" hidden>
+            <header class="laptop-win-bar">
+                <div class="laptop-win-dots" aria-hidden="true">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+                <span class="laptop-win-path">~/LN154/projects/estelle_ashford_v3</span>
+                <button type="button" class="sheet-close" data-close-overlay aria-label="合上电脑视窗">×</button>
+            </header>
+
+            <div class="laptop-win-body">
+                <div class="laptop-win-intro">
+                    <h2 id="laptop-heading">代表作：estelle_ashford_v3 角色 LoRA</h2>
+                    <p class="laptop-win-sub">自训双底模原创角色 LoRA（MOSS-Image + Krea-2-Turbo 两段接力），另附 4 项 Python 课程实验展示。</p>
+                </div>
+
+                <div class="laptop-work-preview">
+                    <img src="assets/lora-v3-relay.jpg" alt="estelle_ashford_v3 两段接力对照图：左为 MOSS V3 直出，右为 Krea-2 V3 暖电影画风精绘" width="540" height="421">
+                    <div class="prose">
+                        <p>面向原创异色瞳角色 <strong>Estelle Ashford（艾丝）</strong>，将精筛图文集从 V2（52 张 / 3000 步）迭代至 V3（<strong>72 张 / 4000 步</strong>），分别微调 MOSS-Image（Rank 16，控构图与微表情）与 Krea-2-Turbo（Rank 32，精绘光影质感），经两段接力（<code>denoise=0.48</code>）在 6 种表情与 3 套服装下稳定保持左蓝右金异色瞳。</p>
+                    </div>
+                </div>
+
+                <div class="panel-sub-block">
+                    <h4>完整项目页还包含</h4>
+                    <ul class="topic-list" aria-label="作品页包含栏目">
+                        <li>V3 两段接力前后对照</li>
+                        <li>6 表情多服饰 2×3 评测</li>
+                        <li>双底模 4000 步微调详情</li>
+                        <li>4 项 Python 课程实验与原理解释</li>
+                    </ul>
+                </div>
+
+                <div class="laptop-github-strip">
+                    <div class="laptop-github-meta">
+                        <span class="laptop-github-label">FULL SHOWCASE &amp; GITHUB</span>
+                        <span class="laptop-github-url">https://github.com/LN154</span>
+                    </div>
+                    <div class="laptop-github-actions">
+                        <a class="sheet-btn sheet-btn-primary" href="projects.html">打开完整作品页 →</a>
+                        <button type="button" class="sheet-btn" data-copy-github>复制 GitHub</button>
+                    </div>
+                </div>
+            </div>
+        </article>
+
+        <!-- 3. 3D Perspective-Tilting Contact Note Card (Headphones -> Find Me) -->
+        <article class="room-sheet sheet-headphones" id="modal-headphones" role="dialog" aria-modal="true" aria-labelledby="headphones-heading" hidden>
+            <div class="headphones-card-tilt" id="headphones-card-tilt">
+                <header class="headphones-head">
+                    <div>
+                        <span class="sheet-kicker">FIND ME · LO-FI DESK</span>
+                        <h2 id="headphones-heading">找到我</h2>
+                    </div>
+                    <button type="button" class="sheet-close" data-close-overlay aria-label="收起联络卡片">×</button>
+                </header>
+
+                <p class="headphones-intro">戴上耳机，安静折腾。欢迎围绕编程学习、通信工程课程或本地 AI 工作流交流，可通过邮箱或 GitHub 联系我。</p>
+
+                <dl class="kv-list sheet-kv">
+                    <div class="kv-row">
+                        <dt>称呼</dt>
+                        <dd>LIN YU TONG</dd>
+                    </div>
+                    <div class="kv-row">
+                        <dt>公开邮箱</dt>
+                        <dd class="kv-inline-action">
+                            <a class="external-link" href="mailto:848991973@qq.com">848991973@qq.com<span class="link-arrow" aria-hidden="true">↗</span></a>
+                            <button type="button" class="inline-copy-btn" data-copy-text="848991973@qq.com" data-copy-label="公开邮箱">复制邮箱</button>
+                        </dd>
+                    </div>
+                    <div class="kv-row">
+                        <dt>GitHub</dt>
+                        <dd class="kv-inline-action">
+                            <a class="external-link" href="https://github.com/LN154" target="_blank" rel="noopener noreferrer">https://github.com/LN154<span class="link-arrow" aria-hidden="true">↗</span></a>
+                            <button type="button" class="inline-copy-btn" data-copy-github>复制地址</button>
+                        </dd>
+                    </div>
+                </dl>
+
+                <p class="headphones-note">更多隐私边界与素材来源声明见 <a class="prose-link" href="contact.html">联系方式完整页<span class="link-arrow" aria-hidden="true">→</span></a>。</p>
+            </div>
+        </article>
+    </div>
+</body>
+</html>

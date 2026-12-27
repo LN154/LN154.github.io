@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-scene="day" data-scene-mode="auto">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="light dark">
+    <meta name="description" content="LIN YU TONG 的个人介绍、阶段学习经历与下一步计划：昆明理工大学通信工程专业本科生，记录从 C/Python 基础到本地角色 LoRA 微调的成长过程。">
+    <title>个人介绍｜LIN YU TONG</title>
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+    <link rel="stylesheet" href="assets/style.css">
+    <script>
+        (function () {
+            document.documentElement.classList.add('js');
+            function sceneByHour(h) {
+                if (h >= 6 && h < 17) {
+                    return 'day';
+                }
+                if (h >= 17 && h < 20) {
+                    return 'dusk';
+                }
+                return 'night';
+            }
+            var mode = 'auto';
+            try {
+                var saved = localStorage.getItem('site-scene');
+                if (saved === 'day' || saved === 'dusk' || saved === 'night' || saved === 'auto') {
+                    mode = saved;
+                }
+            } catch (err) {}
+            var scene = mode === 'auto' ? sceneByHour(new Date().getHours()) : mode;
+            document.documentElement.setAttribute('data-scene-mode', mode);
+            document.documentElement.setAttribute('data-scene', scene);
+        })();
+    </script>
+    <script src="assets/main.js" defer></script>
+</head>
+<body class="page-sub">
+    <a class="skip-link" href="#main-content">跳至主要内容</a>
+
+    <header class="room-topbar">
+        <div class="topbar-inner">
+            <a class="brand" href="index.html">LIN YU TONG</a>
+            <nav class="site-nav" aria-label="主导航">
+                <ul class="nav-list">
+                    <li><a href="index.html">首页</a></li>
+                    <li><a href="about.html" aria-current="page">个人介绍</a></li>
+                    <li><a href="projects.html">项目作品</a></li>
+                    <li><a href="contact.html">联系方式</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <div class="ed-wash" aria-hidden="true"></div>
+
+    <main id="main-content" class="ed-main">
+        <header class="ed-header">
+            <div class="ed-eyebrow-row">
+                <span class="ed-kicker">01 · ABOUT</span>
+                <button type="button" class="scene-chip" data-cycle-scene aria-label="切换页面时段配色（午后、黄昏、雨夜或自动）">
+                    <span class="scene-dot" aria-hidden="true"></span>
+                    <span data-scene-name>晴空午后</span>
+                    <span class="scene-chip-hint" aria-hidden="true">· 切天色</span>
+                </button>
+            </div>
+            <h1>个人介绍与学习经历</h1>
+            <p class="ed-lead">记录我在昆明理工大学通信工程专业起步阶段的三段真实学习与实践历程，以及下一阶段的学习计划。</p>
+        </header>
+
+        <!-- Section 1: Portrait, Key Facts & Story -->
+        <section class="ed-section ed-about-intro" aria-labelledby="about-story-title">
+            <aside class="about-aside">
+                <figure class="about-portrait">
+                    <div class="portrait-frame">
+                        <img class="avatar" src="assets/avatar.jpg" alt="LIN YU TONG 的本人生活头像" width="240" height="240">
+                    </div>
+                    <figcaption class="portrait-caption">
+                        <strong>LIN YU TONG</strong>
+                        <span>昆明理工大学 · 通信工程</span>
+                    </figcaption>
+                </figure>
+
+                <dl class="spec-list">
+                    <div class="spec-row">
+                        <dt>称呼</dt>
+                        <dd>LIN YU TONG</dd>
+                    </div>
+                    <div class="spec-row">
+                        <dt>学校</dt>
+                        <dd>昆明理工大学</dd>
+                    </div>
+                    <div class="spec-row">
+                        <dt>专业</dt>
+                        <dd>通信工程 · 本科在读</dd>
+                    </div>
+                    <div class="spec-row">
+                        <dt>在学课程</dt>
+                        <dd>Python 程序设计、C 语言、人工智能通识</dd>
+                    </div>
+                    <div class="spec-row">
+                        <dt>实践方向</dt>
+                        <dd>AI 图像工作流与角色 LoRA 微调</dd>
+                    </div>
+                    <div class="spec-row">
+                        <dt>联系邮箱</dt>
+                        <dd><a class="prose-link" href="mailto:848991973@qq.com">848991973@qq.com</a></dd>
+                    </div>
+                </dl>
+            </aside>
+
+            <div class="about-story">
+                <h2 id="about-story-title" class="ed-story-heading">边写边试，把问题拆开弄明白</h2>
+                <div class="ed-prose">
+                    <p>进入大学后的第一学期，我把重心放在了两件事上：一是跟着通信工程本科课程打牢编程基础，把 Python、C 语言和算法流程里的核心概念写熟跑通；二是顺着兴趣摸索本地生成式 AI 工作流，亲手实践数据集清洗、LoRA 微调与可控出图。</p>
+                    <p>这两条线看似一堂课内、一堂课外，实际练的是同一种能力——<strong>遇到结果不对时，不靠盲猜碰运气，而是拆解变量、做小步对照、拿可复现的数据核验效果</strong>。不管是在机房排查 turtle 绘图多出的一条斜线，还是在本地用固定种子定位角色 LoRA 的异色瞳偏差，这套方法都帮我省下了大量弯路。</p>
+                </div>
+
+                <div class="ed-focus-group">
+                    <h3 class="ed-sublabel">关键词</h3>
+                    <ul class="ed-tags" aria-label="正在学习与实践的方向">
+                        <li>Python</li>
+                        <li>C 语言</li>
+                        <li>人工智能通识</li>
+                        <li>ComfyUI / LoRA 微调</li>
+                        <li>纯静态网页开发</li>
+                    </ul>
+                </div>
+
+                <div class="ed-next-links">
+                    <a class="ed-text-link" href="projects.html">查看代表作与 Python 实验<span class="link-arrow" aria-hidden="true">→</span></a>
+                    <a class="ed-text-link" href="contact.html">查看联系方式<span class="link-arrow" aria-hidden="true">→</span></a>
+                    <a class="ed-text-link" href="index.html">回到窗边书桌<span class="link-arrow" aria-hidden="true">→</span></a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: Dated Real Learning Experiences (3 concrete stages) -->
+        <section class="ed-section ed-grid-section" aria-labelledby="exp-title">
+            <div class="ed-section-label">
+                <h2 id="exp-title">学习与实践经历</h2>
+                <span class="ed-section-meta">2026.09 – 2026.12</span>
+            </div>
+            <ol class="ed-timeline">
+                <li class="ed-timeline-item">
+                    <span class="ed-timeline-date">2026.09–10</span>
+                    <div class="ed-timeline-body">
+                        <h3>从零搭起开发环境：电控/视觉入门与 C 语言、Raptor 流程训练</h3>
+                        <p>刚入学时对照学院电控与视觉方向的入门资料，独立配置了 STM32CubeMX、CLion、Dev-C++ 与 Python 环境，并在课堂里从 Raptor 流程图过渡到 C 语言基础语法练习。<strong>具体收获：</strong>起初写多层判断和循环总容易漏掉边界情况或把累计变量放错位置，后来坚持“先画流程框图再写代码、写完用临界数据手算核对”，调试效率提升非常明显。</p>
+                    </div>
+                </li>
+                <li class="ed-timeline-item">
+                    <span class="ed-timeline-date">2026.11–12</span>
+                    <div class="ed-timeline-body">
+                        <h3>本地 AI 图像工程实践：自训角色 LoRA（V1 → V2 → V3）与对照排错</h3>
+                        <p>课余搭建本地 ComfyUI 与模型微调流程，围绕原创角色 <strong>Estelle Ashford（艾丝）</strong> 迭代训练角色 LoRA，将精筛图文数据集从 V2 的 52 组扩充到 V3 的 72 组，并在 <code>Krea-2-Turbo</code> 与 <code>MOSS-Image-SFT</code> 双底模上分别训练 4000 步。<strong>具体事例与收获：</strong>在数据集构造与迭代期，发现模型在侧脸转体时频繁把左蓝右金异色瞳生成为双眼冰蓝；我通过固定种子跑三轮小步 A/B 对照，定位到是提示词括号引起歧义，删去括号并果断回滚引发穿帽副作用的改法（定版 <code>Patch-4.1</code>）后，异色瞳稳定率提升至 8/8，体会到“控制单一变量、敢于回滚”的工程原则。</p>
+                    </div>
+                </li>
+                <li class="ed-timeline-item">
+                    <span class="ed-timeline-date">2026.12</span>
+                    <div class="ed-timeline-body">
+                        <h3>《Python 程序设计》四次上机实验与纯静态个人网站从零迭代</h3>
+                        <p>在信自楼 444 机房依次完成五星红旗缩放绘图、成绩分级统计、文具满减函数复用、2026 年中央一号文件词频词云四次实验，并结合课程实践独立手写完成当前个人网站。<strong>具体事例与收获：</strong>做实验一时曾因移动画笔前漏写 <code>t.penup()</code> 导致画布多出斜线，补齐抬笔与落笔后画面立刻规范；做网站时在 375px 手机窄屏下测出过顶栏折行与右下角宠物遮挡页脚的问题，通过重写窄屏间距与右侧避让区全部解决。</p>
+                    </div>
+                </li>
+            </ol>
+        </section>
+
+        <!-- Section 3: Next-Step Learning Plan -->
+        <section class="ed-section ed-grid-section" aria-labelledby="plan-title">
+            <div class="ed-section-label">
+                <h2 id="plan-title">下一步学习计划</h2>
+                <span class="ed-section-meta">NEXT PLAN</span>
+            </div>
+            <ul class="ed-rows">
+                <li class="ed-row">
+                    <span class="ed-row-key">编程与算法</span>
+                    <p class="ed-row-val">下学期继续扎实练习 Python 文件处理、数据统计与 C/C++ 指针、结构体和模块化编程，把可复用的课堂代码和实用小脚本规范整理到 GitHub。</p>
+                </li>
+                <li class="ed-row">
+                    <span class="ed-row-key">通信与嵌入式</span>
+                    <p class="ed-row-val">衔接通信工程专业核心课程，结合已经搭建好的 STM32CubeMX 环境学习基础外设驱动与信号处理入门，尝试完成 1–2 个软硬件结合的小实验。</p>
+                </li>
+                <li class="ed-row">
+                    <span class="ed-row-key">AI 工程与站点</span>
+                    <p class="ed-row-val">持续优化 <code>estelle_ashford_v3</code> 的多场景与多表情推理工作流，并在本站公开发布后继续维护，按学期把新的真实课程设计与项目成果补充到作品页。</p>
+                </li>
+            </ul>
+        </section>
+    </main>
+
+    <footer class="ed-footer">
+        <div class="ed-footer-inner">
+            <p class="ed-footer-note">© 2026 LIN YU TONG · 首页窗景由 AI 辅助生成 · 角落 Fumo 素材源自开源社区（东方 Project 琪露诺）</p>
+            <div class="ed-footer-actions">
+                <a class="ed-footer-link" href="index.html">回到书桌首页</a>
+                <span aria-hidden="true">·</span>
+                <button type="button" class="footer-scene-btn" data-cycle-scene>切换窗外天色</button>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
